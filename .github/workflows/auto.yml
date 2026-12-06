@@ -2,15 +2,21 @@ name: Revenuecat Auto Sync
 
 on:
   schedule:
-    - cron: "0 */2 * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+# Never let a scheduled run and a manual run push at the same time.
+concurrency:
+  group: revenuecat-auto-sync
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     steps:
       - name: Checkout
